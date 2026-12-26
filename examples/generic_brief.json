@@ -1,0 +1,19 @@
+{
+  "brand_name": "Northside Brew Co.",
+  "industry": "Specialty Coffee Roaster",
+  "location": "Bengaluru, India",
+  "objective": "Launch a new cold brew subscription and convert cafe visitors into recurring subscribers",
+  "target_audience": "Remote workers, designers, and coffee lovers aged 24-40 who order coffee daily",
+  "platforms": ["Instagram", "LinkedIn"],
+  "brand_voice": "Minimal, witty, craft-obsessed, grounded",
+  "budget_tier": "Low-to-medium paid social behind top organic reels",
+  "duration_weeks": 4,
+  "differentiators": [
+    "Small-batch single-estate Chikmagalur beans",
+    "Ready-to-pour concentrate with zero added sugar"
+  ],
+  "constraints": [
+    "Highlight morning routine convenience without health claims"
+  ],
+  "cta_goal": "DM 'BREW' for first-box trial link"
+}
