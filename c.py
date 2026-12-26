@@ -509,19 +509,19 @@ CATEGORY_PRESETS: dict[str, dict] = {
             "Boost referrals, renewals & student community pride",
             "Generate corporate team-building & private event enquiries",
         ],
-        "brand_name": "Lourd Vijay's Dance Studio (LVDS India)",
-        "industry": "Latin Dance Academy",
-        "location": "Bengaluru, India",
+        "brand_name": "",
+        "industry": "Dance Studio / Performing Arts",
+        "location": "",
         "platforms": ["Instagram", "YouTube Shorts"],
         "objective": "Increase reach, engagement, and trial class enquiries",
         "target_audience": "Working professionals (22–38) looking for after-work social hobbies",
         "brand_voice": "Energetic, welcoming, confident, community-first",
-        "cta_goal": "WhatsApp trial class booking",
-        "sprint_focus": "e.g., Push evening beginner batches, weekend socials & referral offers",
+        "cta_goal": "WhatsApp or DM trial class booking",
+        "sprint_focus": "e.g., Promote evening beginner batches, weekend workshops, or open-house trials",
         "differentiators": (
-            "Founded in 1998 — India's First Latin Dance School\n"
-            "Salsa, Bachata, Jive, and West Coast Swing\n"
-            "Three Bengaluru branches: Vasanth Nagar, Indiranagar, Hennur"
+            "e.g., Beginner-friendly structured curriculum\n"
+            "Styles taught (list your dance forms)\n"
+            "Branch locations & flexible batch timings"
         ),
         "constraints": "Shootable on smartphone\nClean, minimal visuals",
     },
@@ -903,11 +903,13 @@ st.caption("7-agent team · Strategy → Concepts → Calendar → Reel Scripts 
 
 has_result = "campaign_state" in st.session_state
 
-with st.expander("Campaign Brief", expanded=False ):
+with st.expander("Campaign Brief", expanded=False):
+    _preset_keys = list(CATEGORY_PRESETS.keys())
+    _default_preset_idx = _preset_keys.index("Custom (Start Fresh)") if "Custom (Start Fresh)" in _preset_keys else 0
     preset_name = st.selectbox(
         "Business Category Preset (auto-fills starter brief below)",
-        options=list(CATEGORY_PRESETS.keys()),
-        index=0,
+        options=_preset_keys,
+        index=_default_preset_idx,
         key="category_preset",
     )
     preset = CATEGORY_PRESETS[preset_name]
@@ -1170,7 +1172,7 @@ _qc_concepts = _active_state.concepts if _active_state is not None else []
 
 with st.expander(
     "Quick Caption Generator (4–6 sharp captions in 1 click)",
-    expanded=bool(st.session_state.get("quick_captions")),
+    expanded=False,
 ):
     st.caption(
         "Works anytime—before or after generating a full campaign. Automatically uses your active campaign discovery or the selected category preset."
